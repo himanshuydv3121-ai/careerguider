@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disha Ikigai: career guidance</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16233b;--blue:#1f3a68;--seal:#a93f2b;--bg:#fff;--mist:#f1f4f8;--line:#cfd7e3}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 'Source Sans 3',sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Source Serif 4',serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+header{background:var(--blue);color:#fff;padding:12px 5vw;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+header b{margin-right:auto;font:600 1.3rem 'Source Serif 4',serif}
+header a{color:#fff}
+section{padding:40px 5vw;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--mist)}
+select,input,button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);max-width:100%}
+button{background:var(--seal);color:#fff;border:0;font-weight:600;cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--seal)}
+.q{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}
+.item{border-top:3px solid var(--blue);padding:10px 0 18px}
+.item h3{font-size:1.1rem}
+</style>
+</head>
+<body>
+<header>
+<b>Disha Ikigai</b>
+<a href="#test" data-t="test">Test</a><a href="#careers" data-t="careers">Careers</a><a href="#abroad" data-t="abroad">Abroad</a><a href="#funds" data-t="funds">Colleges and funding</a>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+</header>
+<main>
+<section>
+<h1 data-t="h">Find a direction that fits who you are</h1>
+<p data-t="intro">A career guide inspired by the Japanese idea of ikigai, a reason for living. It starts a conversation; it is not a psychological test and does not decide your future.</p>
+<label><span data-t="role">I am a</span> <select id="role"></select></label>
+<p id="tip"></p>
+</section>
+<section id="test">
+<h2 data-t="test">Test</h2>
+<p data-t="rate">Answer for the student. Nothing is stored or sent.</p>
+<div id="qs"></div>
+<p><button id="go" data-t="go">Show my career matches</button></p>
+<div id="res" class="grid" aria-live="polite"></div>
+</section>
+<section id="careers">
+<h2 data-t="careers">Careers</h2>
+<p><input id="find" type="search" placeholder="Search career or exam" aria-label="Search career or exam"></p>
+<div id="list" class="grid"></div>
+</section>
+<section id="abroad">
+<h2 data-t="abroad">Abroad</h2>
+<p>Check each university’s language and test requirements, visa rules, and total cost including living expenses.</p>
+<div id="world" class="grid"></div>
+</section>
+<section id="funds">
+<h2 data-t="funds">Colleges and funding</h2>
+<div id="fund" class="grid"></div>
+<h3>Sports quota</h3>
+<p>There is no single national rule. Each college or university sets its own sports, seats, trials and accepted certificates. Before applying, read the current prospectus, check which competition levels and years count, keep original certificates, and note the trial dates.</p>
+<h3>Keeping costs low</h3>
+<p>Compare government and aided colleges first. Add tuition, hostel, exam and travel costs, then subtract only scholarships you have actually been awarded.</p>
+</section>
+</main>
+<footer><section>Exam rules, fees and dates change. Confirm everything on the official website. Links compiled December 2026.</section></footer>
+<script>
+const $=id=>document.getElementById(id);
+const roles={
+"School student":"Take the test, pick three careers and talk to one person working in each.",
+"College student":"Use your degree as a base: look at postgraduate exams, internships and skills you can show.",
+"Parent":"Ask what your child enjoys before suggesting a career. Discuss the budget openly.",
+"Teacher":"Use the results to start a class discussion, not to label students.",
+"Mentor":"Help your mentee try a small project in each shortlisted field.",
+"Career counsellor":"Treat scores as interest signals. Add aptitude assessment and academic records."};
+for(const r in roles)$('role').add(new Option(r));
+const tip=()=>$('tip').textContent=roles[$('role').value];
+$('role').onchange=tip;tip();
+// tags: t tech, s science, h health, n numbers, w words, c creative, p people, l civic, b business, o active, e nature
+const Q={"What you love":[["Building or fixing gadgets and apps","t"],["Drawing, music, design or video","c"],["Sports or outdoor activity","o"],["Plants, animals and the environment","e"]],
+"What you are good at":[["Maths","n"],["Science experiments","s"],["Writing, speaking or learning languages","w"],["Strategy or puzzle games","tn"],["Leading a team game","bo"]],
+"What the world needs":[["Caring for sick or injured people","h"],["Teaching and helping others","p"],["Fairness, law and public service","l"]],
+"What you can be paid for":[["Selling ideas or running a small business","b"],["Managing money and records","nb"],["Coding","t"],["Creating content others would use","cw"]]};
+for(const g in Q){$('qs').insertAdjacentHTML('beforeend',`<h3>${g}</h3>`);
+for(const[q,t]of Q[g])$('qs').insertAdjacentHTML('beforeend',`<label class="q">${q}<select data-tags="${t}"><option value="0">Not really</option><option value="1">Somewhat</option><option value="2">Very much</option></select></label>`)}
+const E={jee:["JEE Main","https://jeemain.nta.nic.in"],neet:["NEET UG","https://neet.nta.nic.in"],cuet:["CUET","https://cuet.nta.nic.in"],clat:["CLAT","https://consortiumofnlus.ac.in"],upsc:["UPSC exams","https://upsc.gov.in"],nid:["NID DAT","https://nid.edu"],nift:["NIFT","https://nift.ac.in"],ca:["ICAI","https://icai.org"],cs:["ICSI","https://icsi.edu"],cma:["ICMAI","https://icmai.in"],nata:["NATA","https://nata.in"],cat:["CAT","https://iimcat.ac.in"],net:["UGC NET","https://ugcnet.nta.nic.in"],ctet:["CTET","https://ctet.nic.in"],nta:["NTA exams","https://exams.nta.ac.in"],iiser:["IISER admission","https://iiseradmission.in"],dgca:["DGCA","https://dgca.gov.in"],imu:["IMU CET","https://imu.edu.in"],col:["College admission","https://www.nirfindia.org"]};
+const C=`Software developer,tn,jee,BTech or BCA
+Data scientist,nt,jee,Statistics or computing degree
+Cybersecurity analyst,tl,jee,Computing degree and security practice
+AI engineer,tns,jee,BTech then specialisation
+Game developer,tc,col,Computing or game design degree
+Mechanical engineer,tns,jee,BTech or diploma
+Civil engineer,tne,jee,BTech or diploma
+Electronics engineer,tsn,jee,BTech or diploma
+Doctor,hsp,neet,MBBS
+Dentist,hsc,neet,BDS
+AYUSH practitioner,hse,neet,BAMS or BHMS or similar
+Veterinarian,hes,neet,BVSc
+Nurse,hp,col,BSc Nursing (check the entry exam)
+Pharmacist,hsn,col,BPharm
+Physiotherapist,hop,col,BPT
+Psychologist,pshw,cuet,Psychology degree then postgraduate
+Research scientist,sn,iiser,BS-MS or BSc then research
+Biotechnologist,she,cuet,BSc or BTech
+Environmental scientist,es,cuet,Environmental science degree
+Agricultural scientist,es,nta,BSc Agriculture
+Forest officer,eol,upsc,Science degree then Indian Forest Service exam
+Lawyer,lw,clat,Five-year law or LLB
+Civil servant,lpw,upsc,Any degree then Civil Services exam
+Defence officer,ol,upsc,NDA after class 12 or CDS after degree
+Police officer,olp,upsc,UPSC or state recruitment
+Chartered accountant,nb,ca,CA programme
+Company secretary,lbw,cs,CS programme
+Cost accountant,nb,cma,CMA programme
+Economist,nl,cuet,Economics degree
+Actuary,n,col,Actuarial professional papers
+Business manager,bp,cat,Degree then MBA
+Entrepreneur,bt,col,Any field plus a tested small venture
+Marketing specialist,bcw,cuet,Degree with a portfolio
+Product designer,ct,nid,BDes
+Fashion designer,cb,nift,BDes
+Architect,cnt,nata,BArch
+Animator,ct,col,Animation degree and portfolio
+Filmmaker,cw,col,Film course and portfolio
+Musician,c,col,Sustained training and performance
+Journalist,wl,cuet,Journalism or any degree
+Translator or interpreter,wp,cuet,Language degree and proficiency certificate
+Content writer,wc,cuet,Any degree and a portfolio
+School teacher,pw,ctet,Degree with BEd or DElEd
+College lecturer,pws,net,Postgraduate degree
+Social worker,pl,cuet,BSW or MSW
+Hotel manager,bp,nta,Hospitality degree
+Commercial pilot,ont,dgca,Class 12 science and licence training
+Merchant navy officer,ot,imu,Marine degree or diploma
+Sports coach,op,col,Sport experience and coaching certification
+Professional athlete,o,col,Training and competition with a study backup
+Esports professional,tob,col,Competitive play with a study backup`.split('\n').map(r=>r.split(','));
+const card=([n,,x,r],extra='')=>`<div class="item"><h3>${n}</h3><p>${r}<br><a href="${E[x][1]}" target="_blank" rel="noopener">${E[x][0]}</a>${extra}</p></div>`;
+function draw(){const s=$('find').value.toLowerCase();$('list').innerHTML=C.filter(c=>(c[0]+E[c[2]][0]+c[3]).toLowerCase().includes(s)).map(c=>card(c)).join('')||'No match. Try a shorter word.'}
+$('find').oninput=draw;draw();
+$('go').onclick=()=>{const score={},max={};
+document.querySelectorAll('[data-tags]').forEach(el=>{for(const t of el.dataset.tags){score[t]=(score[t]||0)+ +el.value;max[t]=(max[t]||0)+2}});
+if(!Object.values(score).some(Boolean)){$('res').textContent='Rate at least one activity above, then try again.';return}
+const fit=c=>[...c[1]].reduce((a,t)=>a+score[t]/max[t],0)/c[1].length;
+$('res').innerHTML=C.map(c=>[fit(c),c]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(([f,c])=>card(c,`<br>Interest match: ${Math.round(f*100)}%`)).join('')};
+const links=a=>a.map(([n,d,u])=>`<div class="item"><h3><a href="${u}" target="_blank" rel="noopener">${n}</a></h3><p>${d}</p></div>`).join('');
+$('world').innerHTML=links([
+["USA","English test; SAT for some colleges","https://educationusa.state.gov"],["United Kingdom","English test; apply through UCAS for undergraduate study","https://www.ucas.com"],["Canada","English or French","https://www.educanada.ca"],["Australia","English test","https://www.studyaustralia.gov.au"],["Germany","German or English programmes","https://www.daad.de/en/"],["France","French or English programmes","https://www.campusfrance.org"],["Netherlands","Many English programmes","https://www.studyinnl.org"],["Switzerland","German, French, Italian or English","https://studyinswitzerland.plus"],["Ireland","English test","https://www.educationinireland.com"],["Japan","Japanese (JLPT) or English programmes","https://www.studyinjapan.go.jp/en/"],["South Korea","Korean (TOPIK) or English programmes","https://www.studyinkorea.go.kr"],["Singapore","English","https://www.moe.gov.sg"],["New Zealand","English test","https://www.studywithnewzealand.govt.nz"],["United Arab Emirates","Many English programmes","https://u.ae"]]);
+$('fund').innerHTML=links([
+["NIRF rankings","Government ranking of Indian institutions","https://www.nirfindia.org"],["National Scholarship Portal","Central and state scholarship schemes","https://scholarships.gov.in"],["Khelo India","Government sports development programme","https://kheloindia.gov.in"],["AICTE","Check approval of technical colleges","https://www.aicte-india.org"],["UGC","Check university recognition","https://www.ugc.gov.in"]]);
+const hi={test:"परीक्षण",careers:"करियर",abroad:"विदेश",funds:"कॉलेज और आर्थिक सहायता",h:"अपने व्यक्तित्व के अनुरूप दिशा खोजें",intro:"जापानी विचार इकिगाई (जीने का कारण) से प्रेरित करियर मार्गदर्शिका। यह बातचीत की शुरुआत है, आपका भविष्य तय करने वाली मनोवैज्ञानिक परीक्षा नहीं।",role:"मैं हूँ",rate:"विद्यार्थी के अनुसार उत्तर दें। कुछ भी सहेजा या भेजा नहीं जाता।",go:"मेरे करियर विकल्प दिखाएँ"};
+const els=[...document.querySelectorAll('[data-t]')],en=els.map(e=>e.textContent);
+function setLang(l){els.forEach((e,i)=>e.textContent=l==='hi'?hi[e.dataset.t]:en[i]);document.documentElement.lang=l;$('lang').value=l;try{localStorage.lang=l}catch{}}
+$('lang').onchange=e=>setLang(e.target.value);
+try{if(localStorage.lang==='hi')setLang('hi')}catch{}
+</script>
+</body>
+</html>
